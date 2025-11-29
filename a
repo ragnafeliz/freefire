@@ -1,0 +1,142 @@
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+
+// strcut que guarda os dadso do item da mocihla
+struct Item {
+    char nome[30];      // nome do iteem
+    char tipo[20];      // tipo do item (ar,a municao, cura)
+    int quantidade;     // quandtnidae do item
+};
+
+// vetor da mochila (ate 10 itens)
+struct Item mochila[10];
+int total = 0; // qtd de itens add na mochia
+
+// funcap pra inserir item
+void inserirItem() {
+    if (total == 10) {
+        printf("Mochila cheia! Nao da pra adcicionar mias.\n");
+        return;
+    }
+
+    printf("\n--- Cadastro de Item ---\n");
+    printf("Nome: ");
+    scanf("%s", mochila[total].nome); // le o nom
+
+    printf("Tipo (arma, municao, cura..): ");
+    scanf("%s", mochila[total].tipo); // le tiop
+
+    printf("Quantidade: ");
+    scanf("%d", &mochila[total].quantidade); // le qntd
+
+    total++;
+    printf("Item adicinado com sucsso!\n");
+}
+
+// funcao q list as itens
+void listarItens() {
+    int i;
+
+    printf("\n--- Itens na Mochila ---\n");
+
+    if (total == 0) {
+        printf("Nehum item cadastrado.\n"); // erinho de digitação
+        return;
+    }
+
+    for (i = 0; i < total; i++) {
+        printf("%d - Nome: %s | Tipo: %s | Quantidade: %d\n",
+               i + 1, mochila[i].nome, mochila[i].tipo, mochila[i].quantidade);
+    }
+}
+
+// funcao q busca item pelo nome (busca sequencial)
+void buscarItem() {
+    char busca[30];
+    int i;
+    int achei = 0;
+
+    printf("\nDigite o nome do item pra buscr: "); // erro proposital
+    scanf("%s", busca);
+
+    for (i = 0; i < total; i++) {
+        if (strcmp(mochila[i].nome, busca) == 0) {
+            printf("Item emcontrado!\n"); // erro proposital
+            printf("Nome: %s | Tipo: %s | Quantidade: %d\n",
+                   mochila[i].nome, mochila[i].tipo, mochila[i].quantidade);
+            achei = 1;
+            break;
+        }
+    }
+
+    if (!achei) {
+        printf("Item n encotrado.\n"); // erro proposital
+    }
+}
+
+// funcao pra remover item
+void removerItem() {
+    char remo[30];
+    int i, j;
+    int achei = 0;
+
+    printf("\nDigite o nome do item pra removr: ");
+    scanf("%s", remo);
+
+    for (i = 0; i < total; i++) {
+        if (strcmp(mochila[i].nome, remo) == 0) {
+            achei = 1;
+
+            // movendo tudo pra esquerda
+            for (j = i; j < total - 1; j++) {
+                mochila[j] = mochila[j + 1];
+            }
+
+            total--;
+            printf("Item removido com sucesso!\n");
+            break;
+        }
+    }
+
+    if (!achei) {
+        printf("Item n achado.\n");
+    }
+}
+
+int main() {
+    int opcao;
+
+    do {
+        printf("\n=== Menu da Mochila ===\n");
+        printf("1 - Inserir iten\n");   // erro proposital
+        printf("2 - Remover item\n");
+        printf("3 - Buscar item\n");
+        printf("4 - Listar itens\n");
+        printf("0 - Sair\n");
+        printf("Escolha: ");
+        scanf("%d", &opcao);
+
+        if (opcao == 1) {
+            inserirItem();
+        }
+        else if (opcao == 2) {
+            removerItem();
+        }
+        else if (opcao == 3) {
+            buscarItem();
+        }
+        else if (opcao == 4) {
+            listarItens();
+        }
+        else if (opcao == 0) {
+            printf("Saindo...\n");
+        }
+        else {
+            printf("Opcao invaldia!\n"); // erro proposital
+        }
+
+    } while (opcao != 0);
+
+    return 0;
+}
